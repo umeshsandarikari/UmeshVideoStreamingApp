@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ video.title }}</h2>
+<video width="600" controls>
+  <source src="{{ url_for('uploads', filename=video.filename) }}" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<p>Likes: {{ likes }}</p>
+
+<h3>Comments</h3>
+<ul>
+  {% for c in comments %}
+    <li>{{ c.text }} - <small>{{ c.sentiment }}</small></li>
+  {% endfor %}
+</ul>
+
+<form id="commentForm" method="post" action="{{ url_for('api_comment') }}">
+  <input type="hidden" name="video_id" value="{{ video._id }}">
+  <input name="user_id" value="000000000000000000000000">
+  <textarea name="text"></textarea>
+  <button>Comment</button>
+</form>
+{% endblock %}

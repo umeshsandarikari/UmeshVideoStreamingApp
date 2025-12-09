@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Latest Videos</h1>
+<ul>
+  {% for v in videos %}
+    <li>
+      <a href="{{ url_for('view_video', video_id=v._id) }}">{{ v.title if v.title else 'Untitled' }}</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
